@@ -94,6 +94,847 @@ function markdownToJournalBlocks(markdown: string): JournalArticleBlock[] {
 
 export const journalArticles: JournalArticle[] = [
   {
+    slug: 'shamama-attar',
+    title: 'Shamama Attar: Meaning, Ingredients, Fragrance Notes & Traditional Kannauj Preparation',
+    seoTitle: 'Shamama Attar: Meaning, Ingredients & Fragrance Notes',
+    description:
+      'Discover Shamama Attar, its meaning, traditional ingredients, warm fragrance notes and the art of Shamama preparation in Kannauj, India.',
+    primaryKeyword: 'Shamama Attar',
+    secondaryKeywords: [
+      'What Is Shamama Attar',
+      'Shamama Meaning in English',
+      'Shamama Attar Ingredients',
+      'Shamama Attar Kannauj',
+    ],
+    image: '/images/shamamaattarkannaujattar.webp',
+    imageAlt: 'Shamama Attar from Kannauj',
+    author: 'Kannauj Attar',
+    category: 'Kannauj Attar / Attar Knowledge',
+    publishedAt: '2026-11-23',
+    tags: [
+      'Shamama Attar',
+      'Kannauj Attar',
+      'Attar Ingredients',
+      'Fragrance Notes',
+    ],
+    relatedSlugs: ['what-is-deg-bhapka-traditional-kannauj-distillation'],
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar is a traditional Indian fragrance known for its rich, warm, spicy and complex aroma. Associated with the heritage of Kannauj perfumery, this distinctive attar is valued for its blend of aromatic ingredients and traditional fragrance-making craftsmanship.',
+      },
+      {
+        type: 'paragraph',
+        text: "Unlike a simple single-note perfume, Shamama is generally a complex fragrance composition. Its character may include warm spices, herbs, woods, earthy elements and amber-like accords, depending on the perfumer's formulation.",
+      },
+      {
+        type: 'paragraph',
+        text: 'In this guide, we explore what Shamama Attar means, its fragrance character, commonly used ingredients, traditional preparation and what to understand before buying Shamama Attar from Kannauj.',
+        links: [
+          {
+            text: 'buying Shamama Attar from Kannauj',
+            url: '/products/shamama',
+          },
+        ],
+      },
+      { type: 'subhead', text: 'What Is Shamama Attar?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar is a traditional Indian attar made through a complex combination of aromatic ingredients. It is particularly associated with the traditional perfumery of Kannauj, Uttar Pradesh.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The fragrance is known for its warm, spicy, herbal and woody character. Unlike rose or jasmine attar, which are associated with a particular flower, Shamama is generally created through a carefully developed blend of multiple aromatic materials.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The exact composition is not universal. Different perfumers may use different ingredients, proportions and preparation techniques to create their own Shamama fragrance.',
+      },
+      { type: 'subhead', text: 'What Is the Meaning of Shamama?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama is the name used for a traditional style of Indian fragrance or attar. In perfumery, the term is primarily associated with a complex aromatic blend rather than a single botanical ingredient.',
+      },
+      {
+        type: 'paragraph',
+        text: 'It does not have one universally established English translation that fully describes its fragrance or preparation. The most useful way to understand Shamama is as a traditional, multi-ingredient attar with a rich and distinctive fragrance character.',
+      },
+      { type: 'subhead', text: 'What Does Shamama Attar Smell Like?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar is generally recognised for its deep, warm and complex fragrance profile.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Its scent may combine several characteristics:',
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            strongPrefix: 'Spicy:',
+            text: 'Spicy: A warm aromatic impression created by selected spices.',
+          },
+          {
+            strongPrefix: 'Herbal:',
+            text: 'Herbal: Green, dry or aromatic nuances from botanical ingredients.',
+          },
+          {
+            strongPrefix: 'Woody:',
+            text: 'Woody: A deeper fragrance character contributed by woody materials.',
+          },
+          {
+            strongPrefix: 'Earthy:',
+            text: 'Earthy: Rich, grounded notes that add depth.',
+          },
+          {
+            strongPrefix: 'Amber-like:',
+            text: 'Amber-like: A warm, rounded impression that may appear in some formulations.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'The fragrance develops differently depending on its ingredients and formulation. Some Shamama compositions may feel more spicy, while others may be more herbal, woody or warm.',
+      },
+      { type: 'subhead', text: 'What Are the Ingredients of Shamama Attar?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar does not have one fixed ingredient formula followed by every manufacturer.',
+      },
+      {
+        type: 'paragraph',
+        text: "Traditional Shamama formulations may involve a selection of aromatic spices, herbs, roots, woods and other natural fragrance materials. The ingredients and their proportions depend on the perfumer's formulation.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Some ingredient families that may be used in traditional or individual Shamama formulations include:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Aromatic spices.',
+          'Herbal and botanical materials.',
+          'Roots and earthy aromatic ingredients.',
+          'Woody fragrance materials.',
+          'Other aromatic substances used to develop warmth and complexity.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: "It is important to distinguish between ingredients commonly associated with traditional Shamama and the verified composition of a particular product. A product's exact ingredients should be confirmed by its manufacturer rather than assumed from a general description.",
+      },
+      {
+        type: 'subhead',
+        text: 'How Is Traditional Shamama Attar Prepared in Kannauj?',
+      },
+      {
+        type: 'paragraph',
+        text: "Kannauj is widely associated with India's traditional attar-making heritage. One important technique used in this heritage is the Deg-Bhapka method of hydro-distillation.",
+        links: [
+          {
+            text: 'Deg-Bhapka method of hydro-distillation',
+            url: '/journal/what-is-deg-bhapka-traditional-kannauj-distillation',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'In traditional perfumery, aromatic materials are prepared and placed in a distillation vessel known as the deg. Heating produces aromatic vapours, which travel through a connecting pipe into a receiving vessel called the bhapka.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Depending on the formulation and method, a suitable receiving medium is used to capture the aromatic components.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama preparation is more complex than distilling a single flower because it involves a carefully selected combination of aromatic materials. The sequence of preparation, ingredient proportions, heating and distillation conditions can influence the finished fragrance.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The exact production method may differ between perfumers. Therefore, not every Shamama Attar should be assumed to follow an identical recipe or distillation process.',
+      },
+      {
+        type: 'subhead',
+        text: 'What Is the Difference Between Shamama and Amber Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama and Amber Attar are not necessarily the same fragrance.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama generally refers to a complex traditional fragrance composition that may contain spicy, herbal, woody and warm aromatic elements.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Amber Attar, on the other hand, describes an amber-style fragrance character. Depending on the product, it may be created using different aromatic materials or fragrance compositions.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Some Shamama formulations can have an amber-like warmth, but this does not mean that every Shamama Attar is an Amber Attar. Their actual ingredients and fragrance profiles need to be considered separately.',
+      },
+      {
+        type: 'subhead', text: 'Why Is Kannauj Associated with Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: "Kannauj, in Uttar Pradesh, has a long-standing association with Indian traditional perfumery. Its fragrance-making heritage includes traditional distillation techniques, aromatic material preparation and the skills of experienced perfumers.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama is one of the traditional fragrance styles associated with this wider perfumery culture.',
+      },
+      {
+        type: 'paragraph',
+        text: "The knowledge involved in preparing a complex attar includes understanding raw materials, their aromatic characteristics, formulation balance and the effect of the preparation process on the final fragrance.",
+      },
+      {
+        type: 'paragraph',
+        text: "This combination of material knowledge and craftsmanship is an important part of Kannauj's perfumery identity.",
+      },
+      {
+        type: 'subhead', text: 'How to Choose Original Shamama Attar Online',
+      },
+      {
+        type: 'paragraph',
+        text: 'When buying Shamama Attar online, consider more than the product name.',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          {
+            strongPrefix: 'Check the fragrance description:',
+            text: 'Check the fragrance description: Look for details about its spicy, herbal, woody and warm character.',
+          },
+          {
+            strongPrefix: 'Understand the formulation:',
+            text: 'Understand the formulation: Ask the seller whether the product is a traditional formulation or a modern fragrance composition.',
+          },
+          {
+            strongPrefix: 'Review product information:',
+            text: 'Review product information: Check available sizes, price, packaging and application instructions.',
+          },
+          {
+            strongPrefix: 'Ask about quality checks:',
+            text: 'Ask about quality checks: Where applicable, ask for information about ingredient testing and batch-wise reports.',
+          },
+          {
+            strongPrefix: 'Buy from a transparent seller:',
+            text: 'Buy from a transparent seller: Choose a seller who can explain the product and provide clear business and contact information.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'The term original Shamama Attar alone does not establish a particular recipe. A clear product description and reliable manufacturer information are more useful when comparing products.',
+      },
+      {
+        type: 'subhead',
+        text: 'Frequently Asked Questions About Shamama Attar',
+      },
+      { type: 'subhead', level: 3, text: '1. What Is Shamama Attar?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar is a traditional Indian fragrance made from a complex blend of aromatic ingredients. It is associated with the perfumery heritage of Kannauj and is generally known for its warm, spicy, herbal and woody character.',
+      },
+      { type: 'subhead', level: 3, text: '2. What Does Shamama Attar Smell Like?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar generally has a rich, warm and complex fragrance. Depending on the formulation, it may include spicy, herbal, earthy and woody characteristics.',
+      },
+      { type: 'subhead', level: 3, text: '3. What Are the Ingredients of Shamama Attar?' },
+      {
+        type: 'paragraph',
+        text: 'The ingredients vary between formulations. Traditional Shamama may use aromatic spices, herbs, roots, woods and other fragrance materials. The exact composition should be confirmed by the manufacturer.',
+      },
+      { type: 'subhead', level: 3, text: '4. What Is the Meaning of Shamama in English?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama is primarily used as the name of a traditional fragrance style or attar. It does not have one universally established English translation that describes its complete composition.',
+      },
+      { type: 'subhead', level: 3, text: '5. How Is Shamama Attar Prepared?' },
+      {
+        type: 'paragraph',
+        text: 'Traditional Shamama preparation involves combining selected aromatic ingredients. Depending on the formulation, traditional distillation techniques such as Deg-Bhapka may be used to develop and capture the fragrance.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '6. Is Shamama Attar the Same as Amber Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'No. Shamama is a complex traditional fragrance composition, whereas Amber Attar refers to an amber-style fragrance profile. Some Shamama formulations may have amber-like characteristics, but the two terms are not interchangeable.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '7. Where Can I Find Shamama Attar from Kannauj?',
+      },
+      {
+        type: 'paragraph',
+        text: 'You can explore traditional Shamama Attar through Kannauj-based perfumery businesses. Before ordering, review the fragrance description, product details, manufacturer information and applicable quality documentation.',
+      },
+      {
+        type: 'subhead', text: 'Discover the Traditional Fragrance of Shamama',
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar represents a distinctive style of Indian perfumery in which multiple aromatic materials come together to create a rich and complex fragrance.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Its identity is connected with the traditional craftsmanship of Kannauj, where knowledge of aromatic ingredients and fragrance preparation has been developed over generations.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Understanding its ingredients, fragrance character and preparation helps buyers appreciate Shamama beyond its name and choose a formulation that matches their preferences.',
+      },
+    ],
+  },
+  {
+    slug: 'buy-shamama-attar-online',
+    title: 'Buy Original Shamama Attar Online: Price, Quality & Buying Guide',
+    seoTitle: 'Buy Original Shamama Attar Online – Price & Buying Guide',
+    description:
+      'Buy Shamama Attar online with confidence. Learn about its fragrance, quality, traditional Kannauj craftsmanship and what to check before ordering.',
+    primaryKeyword: 'Buy Shamama Attar Online',
+    secondaryKeywords: [
+      'Original Shamama Attar',
+      'Shamama Attar Kannauj',
+      'Shamama Attar Price India',
+      'Asli Shamama Attar Online',
+      'Best Shamama Attar',
+    ],
+    image: '/images/shamamaattarkannaujattar.webp',
+    imageAlt: 'Shamama Attar from Kannauj',
+    author: 'Kannauj Attar',
+    category: 'Attar Buying Guide',
+    publishedAt: '2026-11-23',
+    tags: [
+      'Shamama Attar',
+      'Attar Buying Guide',
+      'Kannauj Attar',
+      'Fragrance Shopping',
+    ],
+    relatedSlugs: [
+      'shamama-attar',
+      'what-is-deg-bhapka-traditional-kannauj-distillation',
+    ],
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Looking to buy Shamama Attar online? Shamama is a traditional Indian fragrance known for its rich, warm, spicy and complex character. Associated with the perfumery heritage of Kannauj, this distinctive attar is appreciated by people who enjoy deep, traditional fragrance compositions.',
+        links: [
+          {
+            text: 'Shamama is a traditional Indian fragrance',
+            url: '/journal/shamama-attar',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'However, choosing Shamama Attar online requires attention to more than its name or price. Different perfumers may use different ingredients and formulations, which can create noticeable differences in fragrance.',
+      },
+      {
+        type: 'paragraph',
+        text: 'This guide explains what to check before buying original Shamama Attar, how its price can vary and how to choose a product that suits your fragrance preference.',
+      },
+      { type: 'subhead', text: 'Where Can You Buy Original Shamama Attar Online?' },
+      {
+        type: 'paragraph',
+        text: 'You can explore Shamama Attar through Kannauj-based perfumery businesses and online attar stores.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Before placing an order, check the product description, fragrance character, available quantity, manufacturer details and customer support information.',
+      },
+      {
+        type: 'paragraph',
+        text: 'A reliable seller should be able to explain what type of Shamama formulation is being offered and provide clear information about the product.',
+      },
+      { type: 'subhead', text: 'How to Identify Original Shamama Attar' },
+      {
+        type: 'paragraph',
+        text: 'The word original is commonly used in fragrance searches, but Shamama does not have one universal formula followed by every perfumer.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Use these checks when comparing products:',
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            strongPrefix: 'Fragrance description:',
+            text: 'Fragrance description: Look for a clear explanation of its spicy, herbal, woody and warm character.',
+          },
+          {
+            strongPrefix: 'Ingredient information:',
+            text: 'Ingredient information: Ask the seller about the formulation and the materials used, where this information is available.',
+          },
+          {
+            strongPrefix: 'Manufacturing details:',
+            text: 'Manufacturing details: Check whether the seller explains its fragrance preparation and traditional perfumery methods.',
+          },
+          {
+            strongPrefix: 'Product transparency:',
+            text: 'Product transparency: Review the manufacturer or seller information, packaging, quantity and contact details.',
+          },
+          {
+            strongPrefix: 'Quality information:',
+            text: 'Quality information: Ask whether ingredient checks or batch-wise testing reports are available for the product.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'These details are more useful than relying only on labels such as premium, original or pure.',
+      },
+      { type: 'subhead', text: 'What Is the Price of Shamama Attar in India?' },
+      {
+        type: 'paragraph',
+        text: 'The price of Shamama Attar in India can vary considerably between sellers and formulations.',
+      },
+      {
+        type: 'paragraph',
+        text: 'There is no single fixed price for every Shamama Attar because its cost can depend on several factors:',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          'The ingredients used in the formulation.',
+          'The quality and availability of aromatic materials.',
+          'The preparation and production method.',
+          'The fragrance concentration and product composition.',
+          'The quantity and packaging.',
+          "The manufacturer's pricing and production costs.",
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'For an accurate Shamama Attar price, check the current product listing and selected quantity. Compare products on the basis of their formulation and product information rather than price alone.',
+      },
+      { type: 'subhead', text: 'What Makes Kannauj Shamama Attar Special?' },
+      {
+        type: 'paragraph',
+        text: "Kannauj, Uttar Pradesh, is an important centre of India's traditional perfumery heritage.",
+      },
+      {
+        type: 'paragraph',
+        text: "Its fragrance-making traditions include the Deg-Bhapka distillation method, aromatic material preparation and the craftsmanship of experienced perfumers.",
+        links: [
+          {
+            text: 'Deg-Bhapka distillation method',
+            url: '/journal/what-is-deg-bhapka-traditional-kannauj-distillation',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Traditional Shamama is a complex fragrance style. Its preparation requires knowledge of aromatic materials and how different ingredients contribute to the finished fragrance.',
+      },
+      {
+        type: 'paragraph',
+        text: 'However, production methods can vary. Buyers should check the actual manufacturing information supplied by the seller instead of assuming every Shamama product is made using an identical process.',
+      },
+      { type: 'subhead', text: 'How to Choose the Best Shamama Attar' },
+      {
+        type: 'paragraph',
+        text: 'The best Shamama Attar is not necessarily the most expensive one. It is the formulation whose fragrance character and quality meet your expectations.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Consider these points:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Choose a fragrance profile that suits your preference.',
+          'Read the product description carefully.',
+          'Ask about the ingredients if you need specific information.',
+          'Check available bottle sizes and prices.',
+          "Review the seller's quality information.",
+          'Ask about application and storage recommendations.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'If possible, try a smaller available quantity before selecting a larger bottle.',
+      },
+      { type: 'subhead', text: 'Buy Shamama Attar Online from Kannauj' },
+      {
+        type: 'paragraph',
+        text: 'When choosing a traditional attar, understanding its fragrance and manufacturing background can make your purchase more informed.',
+      },
+      {
+        type: 'paragraph',
+        text: "Kannauj Attar presents its fragrance collection through the heritage of Kannauj perfumery. You can explore the website's available attars, review individual product descriptions and contact the team for information about a specific formulation.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Before ordering Shamama Attar, check the current availability, price, quantity and applicable quality information directly with the seller.',
+      },
+      {
+        type: 'subhead',
+        text: 'Frequently Asked Questions About Buying Shamama Attar',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '1. Where Can I Buy Shamama Attar Online?',
+      },
+      {
+        type: 'paragraph',
+        text: 'You can explore Shamama Attar through online attar retailers and Kannauj-based perfumery businesses. Review the product description, manufacturer details and available quality information before ordering.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '2. What Is the Price of Shamama Attar in India?',
+      },
+      {
+        type: 'paragraph',
+        text: "Shamama Attar prices vary according to the formulation, ingredients, production method, quantity and packaging. Check the seller's current product listing for the applicable price.",
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '3. How Can I Identify Original Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Check the fragrance description, manufacturer information, formulation details and available quality documentation. There is no single universal Shamama recipe that can be used as the only authenticity test.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '4. Which Is the Best Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'The best Shamama Attar depends on your fragrance preference and the quality of the particular formulation. Compare the fragrance description, product information and seller transparency before choosing.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '5. Is Kannauj Shamama Attar Traditional?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama is associated with traditional Indian perfumery, including the fragrance-making heritage of Kannauj. Individual manufacturers may use different formulations and preparation methods.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '6. What Should I Check Before Buying Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: "Check the fragrance profile, ingredients where disclosed, product quantity, current price, manufacturer details, quality information and seller's return or shipping policy.",
+      },
+      { type: 'subhead', text: 'Choose Shamama with Better Product Knowledge' },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar is a distinctive traditional fragrance with a complex aromatic character. Understanding its formulation, fragrance profile and production background helps you compare products more carefully.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Before you buy Shamama Attar online, review the product details and choose a seller who provides clear information about the fragrance being offered.',
+        links: [
+          {
+            text: 'buy Shamama Attar online',
+            url: '/products/shamama',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'shamama-attar-fragrance-notes',
+    title: 'Shamama Attar Fragrance Notes: Amber, Spices & Traditional Perfume Character',
+    seoTitle: 'Shamama Attar Fragrance Notes – Amber, Spices & Woods',
+    description:
+      'Explore Shamama Attar fragrance notes, its warm spicy, herbal and woody character, amber-like accords and traditional Kannauj perfumery.',
+    primaryKeyword: 'Shamama Attar Notes',
+    secondaryKeywords: [
+      'Shamama Amber',
+      'Amber Shamama Attar',
+      'Shamama Attar Fragrance',
+      'Shamama Oil',
+      'Amber Kashmir Oil',
+    ],
+    image: '/images/shamamaattarkannaujattar.webp',
+    imageAlt: 'Shamama Attar from Kannauj',
+    author: 'Kannauj Attar',
+    category: 'Fragrance Notes',
+    publishedAt: '2026-11-23',
+    tags: [
+      'Shamama Attar',
+      'Fragrance Notes',
+      'Amber',
+      'Kannauj Perfumery',
+    ],
+    relatedSlugs: ['shamama-attar', 'buy-shamama-attar-online'],
+    internalLinks: [
+      { label: 'Shamama Attar meaning and preparation', href: '/journal/shamama-attar' },
+      { label: 'Buy Shamama Attar online', href: '/journal/buy-shamama-attar-online' },
+      { label: 'Shamama Attar product page', href: '/products/shamama' },
+      { label: 'What is Deg-Bhapka?', href: '/journal/what-is-deg-bhapka-traditional-kannauj-distillation' },
+    ],
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar is known for its rich and complex fragrance character. Unlike a simple floral or single-note perfume, traditional Shamama is generally associated with a combination of warm spices, herbs, woody materials and earthy aromatic elements.',
+        links: [
+          {
+            text: 'Shamama Attar',
+            url: '/journal/shamama-attar',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Its fragrance can feel deep, warm and distinctive, making it interesting for people who enjoy traditional Indian perfumery.',
+      },
+      {
+        type: 'paragraph',
+        text: 'In this guide, we explore Shamama Attar fragrance notes, its amber-like character, the role of aromatic ingredients and why different Shamama formulations can smell different.',
+      },
+      {
+        type: 'subhead',
+        text: 'What Are the Fragrance Notes of Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar does not have one fixed fragrance pyramid followed by every perfumer. Its notes depend on the ingredients and formulation used.',
+      },
+      {
+        type: 'paragraph',
+        text: 'However, traditional Shamama-style compositions may have several broad fragrance characteristics:',
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            strongPrefix: 'Spicy notes:',
+            text: 'Spicy notes: Warm and aromatic impressions from selected spices.',
+          },
+          {
+            strongPrefix: 'Herbal notes:',
+            text: 'Herbal notes: Dry, green or botanical nuances.',
+          },
+          {
+            strongPrefix: 'Woody notes:',
+            text: 'Woody notes: Deep fragrance characteristics contributed by woody materials.',
+          },
+          {
+            strongPrefix: 'Earthy notes:',
+            text: 'Earthy notes: Grounded and natural aromatic impressions.',
+          },
+          {
+            strongPrefix: 'Warm amber-like notes:',
+            text: 'Warm amber-like notes: A rounded warmth that may be present in some formulations.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'These are general fragrance characteristics, not a guaranteed ingredient list or universal top, middle and base note structure.',
+      },
+      {
+        type: 'subhead',
+        text: 'Why Does Shamama Attar Have a Warm and Spicy Aroma?',
+      },
+      {
+        type: 'paragraph',
+        text: 'The warm and spicy character of Shamama comes from the combination of aromatic materials used in its formulation.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Individual ingredients contribute different qualities. Some may add a spicy impression, while others provide herbal, woody or earthy depth.',
+      },
+      {
+        type: 'paragraph',
+        text: "The perfumer's work is to balance these materials so that the finished fragrance develops as a cohesive composition rather than smelling like a collection of separate ingredients.",
+      },
+      {
+        type: 'paragraph',
+        text: 'The exact balance varies between makers, which is why two Shamama attars may have different fragrance profiles.',
+      },
+      { type: 'subhead', text: 'What Is Shamama Amber?' },
+      {
+        type: 'paragraph',
+        text: 'Shamama Amber generally refers to a Shamama-style fragrance with a noticeable warm, amber-like character.',
+      },
+      {
+        type: 'paragraph',
+        text: 'It is important to understand that Shamama and Amber Attar are not automatically the same product. Shamama is associated with a complex traditional fragrance composition, while amber describes a particular warm fragrance character.',
+      },
+      {
+        type: 'paragraph',
+        text: "Some Shamama formulations may include amber-like accords, but the exact materials depend on the manufacturer's formulation.",
+      },
+      {
+        type: 'subhead',
+        text: 'Is Amber Kashmir Oil Used in Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Amber Kashmir Oil and Shamama Attar should not automatically be treated as the same ingredient or product.',
+      },
+      {
+        type: 'paragraph',
+        text: "The term Amber Kashmir Oil may be used for a particular aromatic oil or commercial fragrance material. Its exact composition and relationship to a Shamama formulation must be confirmed through the supplier's ingredient information.",
+      },
+      {
+        type: 'paragraph',
+        text: 'A perfumer may use different materials to develop warmth and depth in a fragrance. Therefore, whether Amber Kashmir Oil is used in a particular Shamama depends on that specific formulation.',
+      },
+      {
+        type: 'subhead',
+        text: 'Why Can Shamama Attar Smell Different from One Maker to Another?',
+      },
+      {
+        type: 'paragraph',
+        text: 'There is no single universal Shamama formula used by every traditional perfumer.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Differences can arise from:',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          'The aromatic ingredients selected.',
+          'The quality and condition of raw materials.',
+          'The proportions used in the formulation.',
+          'The preparation and distillation method.',
+          {
+            strongPrefix: 'The receiving medium,',
+            text: 'The receiving medium, where traditional distillation is used.',
+          },
+          "The perfumer's experience and intended fragrance character.",
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'This variation is an important reason to read the product description and ask the manufacturer about a particular Shamama Attar before buying it.',
+        links: [
+          {
+            text: 'before buying it',
+            url: '/journal/buy-shamama-attar-online',
+          },
+          {
+            text: 'product description',
+            url: '/products/shamama',
+          },
+          {
+            text: 'manufacturer',
+            url: '/journal/what-is-deg-bhapka-traditional-kannauj-distillation',
+          },
+        ],
+      },
+      { type: 'subhead', text: 'How to Choose a Shamama Fragrance' },
+      {
+        type: 'paragraph',
+        text: 'If you enjoy warm, spicy and complex fragrances, Shamama may be worth exploring.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Before selecting a product:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Read the fragrance description carefully.',
+          'Ask about the actual formulation where ingredient information is available.',
+          'Check whether the fragrance is more spicy, herbal or woody.',
+          {
+            strongPrefix: 'Review the available product quantity and price.',
+            text: 'Review the available product quantity and price.',
+          },
+          'Ask the seller for a sample or smaller size if available.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Your personal fragrance preference matters more than a general label such as best Shamama or premium Shamama.',
+      },
+      {
+        type: 'subhead',
+        text: 'Frequently Asked Questions About Shamama Fragrance Notes',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '1. What Are the Main Notes of Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Shamama Attar may have warm spicy, herbal, woody and earthy fragrance characteristics. Its exact notes vary according to the formulation.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '2. Does Shamama Attar Contain Amber?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Some Shamama formulations may have amber-like characteristics or use materials that contribute warmth. However, amber is not a guaranteed ingredient in every Shamama Attar.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '3. What Is Amber Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Amber Shamama Attar generally describes a Shamama-style composition with a noticeable warm amber-like fragrance character. The exact formulation should be confirmed with the manufacturer.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '4. Is Amber Kashmir Oil the Same as Shamama Attar?',
+      },
+      {
+        type: 'paragraph',
+        text: 'No. They are different product descriptions. Amber Kashmir Oil refers to an aromatic oil or material, whereas Shamama Attar is a complex traditional fragrance style.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '5. Why Do Different Shamama Attars Smell Different?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Different perfumers use different ingredients, proportions and preparation methods. These differences influence the finished fragrance.',
+      },
+      {
+        type: 'subhead',
+        level: 3,
+        text: '6. Is Shamama Attar a Floral Perfume?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Traditional Shamama is generally known for its complex spicy, herbal, woody and warm character rather than a straightforward single-flower fragrance.',
+      },
+      { type: 'subhead', text: 'Understanding the Character of Shamama' },
+      {
+        type: 'paragraph',
+        text: "Shamama Attar is valued for its complexity and traditional fragrance character. Its warm, spicy, herbal and woody qualities depend on the formulation and the perfumer's approach.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Understanding these fragrance characteristics makes it easier to compare different Shamama compositions and select one that matches your personal preference.',
+      },
+    ],
+  },
+  {
     slug: 'harsingar-flower-benefits-uses-fragrance',
     title: 'Harsingar Flower Benefits, Uses and Its Beautiful Natural Fragrance',
     seoTitle: 'Harsingar Flower Benefits, Uses & Fragrance',
