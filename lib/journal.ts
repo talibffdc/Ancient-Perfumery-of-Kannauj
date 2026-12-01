@@ -393,6 +393,12 @@ export const journalArticles: JournalArticle[] = [
         text: 'Understanding its ingredients, fragrance character and preparation helps buyers appreciate Shamama beyond its name and choose a formulation that matches their preferences.',
       },
     ],
+    internalLinks: [
+      {
+        label: 'How Shamama’s fragrance notes can vary',
+        href: '/journal/shamama-attar-fragrance-notes',
+      },
+    ],
   },
   {
     slug: 'buy-shamama-attar-online',
@@ -650,6 +656,12 @@ export const journalArticles: JournalArticle[] = [
             url: '/products/shamama',
           },
         ],
+      },
+    ],
+    internalLinks: [
+      {
+        label: 'A closer look at Shamama’s fragrance character',
+        href: '/journal/shamama-attar-fragrance-notes',
       },
     ],
   },

@@ -61,7 +61,13 @@ export const productSeoContent: Record<string, ProductSeoContent> = {
     faqs: commonFaqs('Shamama', 'a layered botanical blend'),
     relatedProducts: [{ label: 'Hina Attar', href: '/products/hina' }, { label: 'Mukhallat Attar', href: '/products/mukhallat' }, { label: 'Oud Attar', href: '/products/oud' }],
     relatedCategories: [{ label: 'Winter attars', href: '/winter-attars' }, { label: 'Long-lasting attars', href: '/long-lasting-attar' }],
-    relatedJournal: [{ label: 'Attar vs oud', href: '/journal/attar-vs-oud-what-is-the-difference' }, { label: 'What is Deg-Bhapka?', href: '/journal/what-is-deg-bhapka-traditional-kannauj-distillation' }],
+    relatedJournal: [
+      { label: 'Shamama: meaning and traditional preparation', href: '/journal/shamama-attar' },
+      { label: 'Choosing Shamama Attar online', href: '/journal/buy-shamama-attar-online' },
+      { label: 'Shamama fragrance notes: amber, spices and woods', href: '/journal/shamama-attar-fragrance-notes' },
+      { label: 'Attar vs oud', href: '/journal/attar-vs-oud-what-is-the-difference' },
+      { label: 'What is Deg-Bhapka?', href: '/journal/what-is-deg-bhapka-traditional-kannauj-distillation' },
+    ],
   },
   kewda: {
     about:
