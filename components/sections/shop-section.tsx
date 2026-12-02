@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCart } from '@/components/cart-provider'
 import { SectionContainer } from '@/components/cinematic-section'
 import { BodyText, Caption, Headline, Title } from '@/components/typography'
@@ -84,7 +85,8 @@ function ProductImage({ product }: { product: StoreProduct }) {
 
 export function ShopSection() {
   const offerActive = isDiwaliOfferActive()
-  const { items: bag, addItem, updateQuantity, removeItem, clearCart } = useCart()
+  const { items: bag, isHydrated, addItem, updateQuantity, removeItem, clearCart } = useCart()
+  const router = useRouter()
   const [selectedProduct, setSelectedProduct] = useState<StoreProduct | null>(null)
   const [selectedVariantId, setSelectedVariantId] = useState<ProductVariant['id']>('attar')
   const [quantity, setQuantity] = useState(1)
@@ -102,6 +104,7 @@ export function ShopSection() {
     emailWarning?: string
   } | null>(null)
   const checkoutAttemptId = useRef<string | null>(null)
+  const handledBuyNowRef = useRef(false)
   const productsRef = useRef<HTMLDivElement>(null)
   const optionsRef = useRef<HTMLDivElement>(null)
   const bagRef = useRef<HTMLDivElement>(null)
@@ -121,11 +124,38 @@ export function ShopSection() {
   }
 
   useEffect(() => {
-    const productSlug = new URLSearchParams(window.location.search).get('product')
-    if (!productSlug) return
+    if (!isHydrated || handledBuyNowRef.current) return
+
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('buyNow') !== '1') return
+
+    handledBuyNowRef.current = true
+    const productSlug = url.searchParams.get('product')
+    const product = products.find((entry) => entry.slug === productSlug)
+    const variant = product?.variants[0]
+
+    if (!product || !variant) {
+      console.error(`The buy-now link references an unavailable product: ${productSlug ?? '(missing slug)'}.`)
+      return
+    }
+
+    addItem({ product, variant, quantity: 1 })
+    url.searchParams.delete('product')
+    url.searchParams.delete('buyNow')
+    url.hash = 'checkout'
+    router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false })
+  }, [addItem, isHydrated, router])
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search)
+    const productSlug = searchParams.get('product')
+    if (!productSlug || searchParams.get('buyNow') === '1') return
 
     const product = products.find((entry) => entry.slug === productSlug)
-    if (product) chooseProduct(product)
+    if (!product) return
+
+    const frame = window.requestAnimationFrame(() => chooseProduct(product))
+    return () => window.cancelAnimationFrame(frame)
   }, [])
 
   useEffect(() => {
@@ -144,9 +174,12 @@ export function ShopSection() {
     if (!targetRef) return
 
     window.requestAnimationFrame(() => {
-      targetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      targetRef.current?.scrollIntoView({
+        behavior: targetRef === checkoutRef ? 'instant' : 'smooth',
+        block: 'start',
+      })
     })
-  }, [bag.length])
+  }, [bag])
 
   useEffect(() => {
     if (!placedOrder) return

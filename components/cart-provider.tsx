@@ -16,6 +16,7 @@ export type CartItem = {
 
 type CartContextValue = {
   items: CartItem[]
+  isHydrated: boolean
   addItem: (item: Omit<CartItem, 'lineId'>) => void
   updateQuantity: (lineId: string, quantity: number) => void
   removeItem: (lineId: string) => void
@@ -113,6 +114,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartContextValue>(
     () => ({
       items,
+      isHydrated,
       addItem: (item) => {
         const lineId = item.customBrief
           ? crypto.randomUUID()
@@ -149,7 +151,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       },
       clearCart: () => setItems([]),
     }),
-    [items]
+    [isHydrated, items]
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
