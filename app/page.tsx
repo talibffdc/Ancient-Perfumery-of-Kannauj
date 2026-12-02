@@ -42,6 +42,9 @@ export default function HomePage() {
       {/* Hero */}
       <HeroSection />
 
+      {/* Shop */}
+      <ShopSection />
+
       {/* Heritage */}
       <HeritageSection />
 
@@ -70,9 +73,6 @@ export default function HomePage() {
 
       {/* Collection */}
       <CollectionSection />
-
-      {/* Shop */}
-      <ShopSection />
 
       {/* Inquiry */}
       <InquirySection />

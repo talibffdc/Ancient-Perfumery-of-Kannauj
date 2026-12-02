@@ -22,6 +22,7 @@ export function HeroSection() {
   const taglineRef = useRef<HTMLSpanElement>(null)
   const headlineRef = useRef<HTMLDivElement>(null)
   const sublineRef = useRef<HTMLDivElement>(null)
+  const shopCtaRef = useRef<HTMLDivElement>(null)
   const scrollIndicatorRef = useRef<HTMLDivElement>(null)
   const hazeRef = useRef<HTMLDivElement>(null)
   const haze2Ref = useRef<HTMLDivElement>(null)
@@ -37,10 +38,19 @@ export function HeroSection() {
       const reduced = prefersReducedMotion()
       
       // Set initial states
-      gsap.set([taglineRef.current, headlineRef.current, sublineRef.current, scrollIndicatorRef.current], {
-        opacity: 0,
-        y: reduced ? 0 : 30,
-      })
+      gsap.set(
+        [
+          taglineRef.current,
+          headlineRef.current,
+          sublineRef.current,
+          shopCtaRef.current,
+          scrollIndicatorRef.current,
+        ],
+        {
+          opacity: 0,
+          y: reduced ? 0 : 30,
+        }
+      )
 
       // Main entrance timeline
       const tl = gsap.timeline({ delay: 0.5 })
@@ -75,6 +85,17 @@ export function HeroSection() {
           ease: ease.cinematicOut,
         },
         '-=1.5'
+      )
+
+      tl.to(
+        shopCtaRef.current,
+        {
+          opacity: 1,
+          y: 0,
+          duration: reduced ? 0.1 : duration.normal,
+          ease: ease.cinematicOut,
+        },
+        '-=1'
       )
 
       // Scroll indicator - late, subtle appearance
@@ -228,6 +249,15 @@ export function HeroSection() {
           <PoeticText className="mt-10 max-w-xl text-balance">
             Handcrafted attars distilled through centuries of silence
           </PoeticText>
+        </div>
+
+        <div ref={shopCtaRef} className="mt-9 opacity-0">
+          <a
+            href="#shop-products"
+            className="inline-flex min-h-12 items-center justify-center border border-primary bg-primary px-7 font-sans text-xs uppercase tracking-[0.18em] text-primary-foreground transition-colors duration-300 hover:bg-transparent hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            Shop the collection
+          </a>
         </div>
 
         {/* Scroll Indicator */}
