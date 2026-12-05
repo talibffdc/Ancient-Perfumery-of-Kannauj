@@ -136,7 +136,7 @@ export function CustomFragranceBuilder() {
   )
 
   return (
-    <section className="bg-background pb-24 pt-28 md:pb-32 md:pt-36">
+    <section className="bg-background pb-24 pt-36 md:pb-32 md:pt-40">
       <SectionContainer size="md">
         <div className="mx-auto max-w-3xl">
           <nav aria-label="Breadcrumb" className="mb-8 text-xs uppercase tracking-[0.15em] text-foreground/50">

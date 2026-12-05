@@ -3,8 +3,19 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { cn } from '@/lib/utils'
 import { usePathname } from 'next/navigation'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Pause, Play } from 'lucide-react'
 import { categoryLinks } from '@/lib/category-pages'
+import { useCart } from '@/components/cart-provider'
+import {
+  COUPON_CODE,
+  FREE_GIFT_NAME,
+  FREE_GIFT_THRESHOLD,
+  MULTI_PRODUCT_COUPON_CODE,
+  MULTI_PRODUCT_DISCOUNT_PERCENT,
+  ONLINE_PAYMENT_SAVING,
+  getCartSubtotal,
+  qualifiesForFreeGift,
+} from '@/lib/order-offer'
 
 interface NavigationProps {
   className?: string
@@ -33,8 +44,25 @@ const businessLinks = [
 
 export function Navigation({ className }: NavigationProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isOfferRotationPaused, setIsOfferRotationPaused] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<'explore' | 'categories' | 'business' | null>(null)
   const pathname = usePathname()
+  const { items: bag } = useCart()
+  const bagTotal = getCartSubtotal(bag)
+  const giftUnlocked = qualifiesForFreeGift(bagTotal)
+  const giftRemaining = Math.max(FREE_GIFT_THRESHOLD - bagTotal, 0)
+  const offerMessages = [
+    <>Pay online and save <strong className="text-primary">₹{ONLINE_PAYMENT_SAVING}</strong> COD fee · Free shipping in India</>,
+    <>Use <strong className="text-primary">{COUPON_CODE}</strong> at checkout for 10% off your attar order.</>,
+    giftUnlocked
+      ? <>Offer unlocked: {FREE_GIFT_NAME} included with this order.</>
+      : <>Shop for ₹{giftRemaining.toLocaleString('en-IN')} more to unlock a complimentary 2 ml Zafrani Rose Oudh.</>,
+    <>
+      BUY 2 PRODUCTS AND GET {MULTI_PRODUCT_DISCOUNT_PERCENT}% DISCOUNT, USE CODE:{' '}
+      <strong className="text-primary">{MULTI_PRODUCT_COUPON_CODE}</strong>
+      {' | '}FREE TESTER ON ALL PREPAID ORDERS. CUSTOM-MADE FRAGRANCES EXCLUDED.
+    </>,
+  ]
   const sectionHref = (href: string) =>
     href.startsWith('/') || pathname === '/' ? href : `/${href}`
   const closeMenu = () => {
@@ -78,7 +106,51 @@ export function Navigation({ className }: NavigationProps) {
         className
       )}
     >
-      <nav className="mx-auto flex max-w-[90rem] items-center justify-between px-5 py-4 md:px-8 lg:px-10">
+      <div
+        role="region"
+        aria-label="Current order offers"
+        className="border-b border-primary/20 bg-card/95 px-3 py-0"
+      >
+        <div className="mx-auto flex min-h-7 max-w-[90rem] items-center gap-2">
+          <div
+            tabIndex={0}
+            className="offer-marquee-viewport relative flex min-h-7 flex-1 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <div
+              aria-live="off"
+              className="offer-marquee-track"
+              style={{ animationPlayState: isOfferRotationPaused ? 'paused' : 'running' }}
+            >
+              <div className="offer-marquee-group">
+                {offerMessages.map((message, index) => (
+                  <p key={index} className="offer-marquee-item text-[11px] leading-4 text-foreground/75">
+                    {message}
+                  </p>
+                ))}
+              </div>
+              <div className="offer-marquee-group" aria-hidden="true">
+                {offerMessages.map((message, index) => (
+                  <p key={index} className="offer-marquee-item text-[11px] leading-4 text-foreground/75">
+                    {message}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label={isOfferRotationPaused ? 'Resume offer rotation' : 'Pause offer rotation'}
+            aria-pressed={isOfferRotationPaused}
+            onClick={() => setIsOfferRotationPaused((paused) => !paused)}
+            className="inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center text-foreground/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:hidden"
+          >
+            {isOfferRotationPaused
+              ? <Play aria-hidden="true" className="size-3.5" />
+              : <Pause aria-hidden="true" className="size-3.5" />}
+          </button>
+        </div>
+      </div>
+      <nav className="mx-auto flex max-w-[90rem] items-center justify-between px-5 py-3 md:px-8 lg:px-10">
         {/* Logo */}
         <a
           href={sectionHref('#hero')}

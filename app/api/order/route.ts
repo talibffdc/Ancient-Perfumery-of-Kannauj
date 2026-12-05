@@ -5,7 +5,12 @@ import { z } from 'zod'
 import { shopCatalog } from '@/lib/shop-catalog'
 import { getDiwaliPrice } from '@/lib/diwali-offer'
 import { getRazorpayPayment, verifyRazorpaySignature } from '@/lib/razorpay'
-import { COUPON_CODE, FREE_GIFT_NAME, getCouponDiscount, qualifiesForFreeGift } from '@/lib/order-offer'
+import {
+  FREE_GIFT_NAME,
+  getCouponApplication,
+  PREPAID_TESTER_NAME,
+  qualifiesForFreeGift,
+} from '@/lib/order-offer'
 import {
   CUSTOM_FRAGRANCE_SLUG,
   customFragranceFamilies,
@@ -94,6 +99,8 @@ type ConfirmedOrder = {
     customBrief?: CustomFragranceBrief
   }>
   subtotal: number
+  couponCode?: string
+  couponDiscount: number
   shippingFee: number
   codFee: number
   total: number
@@ -150,6 +157,7 @@ async function sendOrderNotification(
           </table>
           <p style="text-align:right">
             Items: ${formatRupees(order.subtotal)}<br>
+            ${order.couponDiscount > 0 ? `${escapeHtml(order.couponCode ?? 'Coupon')}: −${formatRupees(order.couponDiscount)}<br>` : ''}
             Shipping: ${order.shippingFee === 0 ? 'Free' : formatRupees(order.shippingFee)}<br>
             COD fee: ${formatRupees(order.codFee)}<br>
             <strong>${order.paymentMethod === 'Cash on Delivery' ? 'Collect on delivery' : 'Paid total'}: ${formatRupees(order.total)}</strong>
@@ -256,7 +264,23 @@ export async function POST(request: Request) {
   }
 
   const subtotal = orderItems.reduce((sum, item) => sum + item.lineTotal, 0)
-  const couponDiscount = getCouponDiscount(subtotal, input.couponCode)
+  const couponApplication = getCouponApplication(
+    orderItems.map((item) => ({
+      unitPrice: item.unitPrice,
+      quantity: item.quantity,
+      eligibleForMultiProductOffer:
+        item.productSlug !== CUSTOM_FRAGRANCE_SLUG && !item.customBrief,
+    })),
+    input.couponCode
+  )
+  if (input.couponCode && couponApplication.status !== 'applied') {
+    return Response.json({
+      error: couponApplication.status === 'ineligible' || couponApplication.status === 'invalid'
+        ? couponApplication.message
+        : 'That coupon code could not be applied.',
+    }, { status: 400 })
+  }
+  const couponDiscount = couponApplication.discount
   const discountedSubtotal = subtotal - couponDiscount
   const shippingFee = shopCatalog.fees.indiaShipping
   const codFee = input.paymentMethod === 'COD' ? shopCatalog.fees.indiaCodFee : 0
@@ -290,6 +314,31 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Could not create a valid order reference.' }, { status: 500 })
   }
   const orderId = `KA-${datePart}-${idSuffix}`
+  const orderItemsWithBenefits = [
+    ...orderItems,
+    ...(giftUnlocked
+      ? [{
+          productSlug: 'complimentary-zafrani-rose-oudh',
+          productName: FREE_GIFT_NAME,
+          variantName: 'Complimentary gift',
+          size: '2 ml',
+          quantity: 1,
+          unitPrice: 0,
+          lineTotal: 0,
+        }]
+      : []),
+    ...(input.paymentMethod === 'ONLINE'
+      ? [{
+          productSlug: 'complimentary-prepaid-fragrance-tester',
+          productName: PREPAID_TESTER_NAME,
+          variantName: 'Prepaid-order benefit',
+          size: 'Included',
+          quantity: 1,
+          unitPrice: 0,
+          lineTotal: 0,
+        }]
+      : []),
+  ]
   const order = {
     orderId,
     createdAt: new Date().toISOString(),
@@ -303,22 +352,9 @@ export async function POST(request: Request) {
       postalCode: input.postalCode,
       country: 'India',
     },
-    items: giftUnlocked
-      ? [
-          ...orderItems,
-          {
-            productSlug: 'complimentary-zafrani-rose-oudh',
-            productName: FREE_GIFT_NAME,
-            variantName: 'Complimentary gift',
-            size: '2 ml',
-            quantity: 1,
-            unitPrice: 0,
-            lineTotal: 0,
-          },
-        ]
-      : orderItems,
+    items: orderItemsWithBenefits,
     subtotal,
-    couponCode: couponDiscount > 0 ? COUPON_CODE : undefined,
+    couponCode: couponApplication.status === 'applied' ? couponApplication.code : undefined,
     couponDiscount,
     shippingFee,
     codFee,

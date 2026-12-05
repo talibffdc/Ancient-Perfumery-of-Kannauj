@@ -3,7 +3,7 @@ import { customFragranceProduct, CUSTOM_FRAGRANCE_SLUG } from '@/lib/custom-frag
 import { getDiwaliPrice } from '@/lib/diwali-offer'
 import { shopCatalog } from '@/lib/shop-catalog'
 import { createRazorpayOrder, getRazorpayKeyId } from '@/lib/razorpay'
-import { getCouponDiscount } from '@/lib/order-offer'
+import { getCouponApplication, type CouponOrderItem } from '@/lib/order-offer'
 
 const requestSchema = z.object({
   idempotencyKey: z.string().uuid(),
@@ -26,19 +26,36 @@ export async function POST(request: Request) {
   const parsed = requestSchema.safeParse(body)
   if (!parsed.success) return Response.json({ error: 'Please check your cart.' }, { status: 400 })
 
-  let amount = 0
+  const couponItems: CouponOrderItem[] = []
   try {
     for (const item of parsed.data.items) {
-      const product = item.productSlug === CUSTOM_FRAGRANCE_SLUG
+      const isCustomFragrance = item.productSlug === CUSTOM_FRAGRANCE_SLUG
+      const product = isCustomFragrance
         ? customFragranceProduct
         : shopCatalog.products.find((entry) => entry.slug === item.productSlug)
       const variant = product?.variants.find((entry) => entry.id === item.variantId)
       if (!product || !variant) return Response.json({ error: 'One selected product is no longer available.' }, { status: 400 })
-      amount += (item.productSlug === CUSTOM_FRAGRANCE_SLUG ? variant.price : getDiwaliPrice(variant.price)) * item.quantity
+      const unitPrice = isCustomFragrance ? variant.price : getDiwaliPrice(variant.price)
+      couponItems.push({
+        unitPrice,
+        quantity: item.quantity,
+        eligibleForMultiProductOffer: !isCustomFragrance && !item.customBrief,
+      })
     }
-    const couponDiscount = getCouponDiscount(amount, parsed.data.couponCode)
+    const couponApplication = getCouponApplication(couponItems, parsed.data.couponCode)
+    if (parsed.data.couponCode && couponApplication.status !== 'applied') {
+      return Response.json({
+        error: couponApplication.status === 'ineligible' || couponApplication.status === 'invalid'
+          ? couponApplication.message
+          : 'That coupon code could not be applied.',
+      }, { status: 400 })
+    }
+    const amount = couponItems.reduce(
+      (total, item) => total + item.unitPrice * item.quantity,
+      0
+    )
     const razorpayOrder = await createRazorpayOrder({
-      amount: (amount - couponDiscount) * 100,
+      amount: (amount - couponApplication.discount) * 100,
       receipt: `KA-${parsed.data.idempotencyKey.replaceAll('-', '').slice(0, 20)}`,
       notes: { idempotencyKey: parsed.data.idempotencyKey },
     })

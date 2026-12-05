@@ -6,15 +6,17 @@ import { useRouter } from 'next/navigation'
 import { useCart } from '@/components/cart-provider'
 import { SectionContainer } from '@/components/cinematic-section'
 import { BodyText, Caption, Headline, Title } from '@/components/typography'
+import { CUSTOM_FRAGRANCE_SLUG } from '@/lib/custom-fragrance'
 import { diwaliOffer, getDiwaliPrice, isDiwaliOfferActive } from '@/lib/diwali-offer'
 import { shopCatalog, type ProductVariant, type StoreProduct } from '@/lib/shop-catalog'
 import {
-  FREE_GIFT_NAME,
-  FREE_GIFT_THRESHOLD,
   ONLINE_PAYMENT_SAVING,
-  COUPON_CODE,
-  COUPON_DISCOUNT_PERCENT,
-  getCouponDiscount,
+  getCartSubtotal,
+  getCartUnitPrice,
+  getCouponApplication,
+  MULTI_PRODUCT_COUPON_CODE,
+  MULTI_PRODUCT_DISCOUNT_PERCENT,
+  PREPAID_TESTER_NAME,
   qualifiesForFreeGift,
 } from '@/lib/order-offer'
 
@@ -32,9 +34,6 @@ const formatPrice = (price: number) =>
     currency: 'INR',
     maximumFractionDigits: 0,
   }).format(price)
-
-const getCartUnitPrice = (item: { variant: ProductVariant; customBrief?: unknown }) =>
-  item.customBrief ? item.variant.price : getDiwaliPrice(item.variant.price)
 
 function SalePrice({
   regularPrice,
@@ -228,10 +227,15 @@ export function ShopSection() {
     removeItem(lineId)
   }
 
-  const bagTotal = bag.reduce(
-    (total, item) => total + getCartUnitPrice(item) * item.quantity,
-    0
-  )
+  const bagTotal = getCartSubtotal(bag)
+  const couponItems = bag.map((item) => ({
+    unitPrice: getCartUnitPrice(item),
+    quantity: item.quantity,
+    eligibleForMultiProductOffer:
+      item.product.slug !== CUSTOM_FRAGRANCE_SLUG && !item.customBrief,
+  }))
+  const couponApplication = getCouponApplication(couponItems, appliedCoupon)
+  const couponDiscount = couponApplication.discount
   const bagRegularTotal = bag.reduce(
     (total, item) => total + getCartUnitPrice(item) * item.quantity +
       (item.customBrief ? 0 : (item.variant.price - getDiwaliPrice(item.variant.price)) * item.quantity),
@@ -254,18 +258,25 @@ export function ShopSection() {
     deliveryCountry === 'India' && paymentMethod === 'COD'
       ? shopCatalog.fees.indiaCodFee
       : 0
-  const couponDiscount = getCouponDiscount(bagTotal, appliedCoupon)
   const orderTotal = bagTotal - couponDiscount + shippingFee + codFee
   const giftUnlocked = qualifiesForFreeGift(bagTotal)
-  const giftRemaining = Math.max(FREE_GIFT_THRESHOLD - bagTotal, 0)
 
   const applyCoupon = () => {
-    if (couponInput.trim().toUpperCase() === COUPON_CODE) {
-      setAppliedCoupon(COUPON_CODE)
-      setCheckoutNotice(`${COUPON_CODE} applied: ${COUPON_DISCOUNT_PERCENT}% off your items.`)
+    const application = getCouponApplication(couponItems, couponInput)
+    if (application.status === 'applied') {
+      setAppliedCoupon(application.code)
+      setCheckoutNotice(
+        `${application.code} applied: ${application.percent}% off ${application.code === MULTI_PRODUCT_COUPON_CODE ? 'eligible products' : 'your items'}.`
+      )
+    } else if (application.status === 'ineligible') {
+      setCheckoutNotice(application.message)
     } else {
       setAppliedCoupon('')
-      setCheckoutNotice('That coupon code is not valid.')
+      setCheckoutNotice(
+        application.status === 'invalid'
+          ? application.message
+          : 'Enter a valid coupon code.'
+      )
     }
   }
 
@@ -284,6 +295,15 @@ export function ShopSection() {
     event.preventDefault()
     if (isSubmittingOrder || bag.length === 0) return
 
+    if (appliedCoupon && couponApplication.status !== 'applied') {
+      setCheckoutNotice(
+        couponApplication.status === 'ineligible'
+          ? couponApplication.message
+          : 'Please remove or reapply the coupon before placing your order.'
+      )
+      return
+    }
+
     if (deliveryCountry !== 'India') {
       setCheckoutNotice('International orders require online payment. Please contact us while online payments are being set up.')
       return
@@ -301,7 +321,7 @@ export function ShopSection() {
       region: formData.get('region'),
       postalCode: formData.get('postalCode'),
       country: deliveryCountry,
-      couponCode: appliedCoupon || undefined,
+      couponCode: couponApplication.status === 'applied' ? couponApplication.code : undefined,
       items: bag.map((item) => ({
         productSlug: item.product.slug,
         variantId: item.variant.id,
@@ -395,17 +415,14 @@ export function ShopSection() {
             Explore Kannauj’s signature attars. Select a fragrance to see its available
             forms, bottle size, and price.
           </BodyText>
-          <p className="mt-5 text-xs tracking-wide text-foreground/55">
-            Pay online and save ₹{ONLINE_PAYMENT_SAVING} COD fee · Free shipping in India
-          </p>
-          <p className="mt-2 text-sm text-primary">
-            Use <strong>KANNAUJATTAR10</strong> at checkout for 10% off your attar order.
-          </p>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-primary">
-            {giftUnlocked
-              ? `Offer unlocked: ${FREE_GIFT_NAME} included with this order.`
-              : `Shop for ₹${giftRemaining.toLocaleString('en-IN')} more to unlock a complimentary 2 ml Zafrani Rose Oudh.`}
-          </p>
+          <div className="mx-auto mt-5 max-w-2xl border border-primary/25 bg-background/60 px-4 py-3 text-left">
+            <p className="text-sm leading-relaxed text-foreground/80">
+              Buy 2 eligible products and use <strong className="text-primary">{MULTI_PRODUCT_COUPON_CODE}</strong> for {MULTI_PRODUCT_DISCOUNT_PERCENT}% off eligible products.
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-foreground/55">
+              Custom-made fragrances are excluded. Only one coupon applies per order. A complimentary fragrance tester is included with prepaid orders.
+            </p>
+          </div>
           <Link
             href="/create-your-own-natural-fragrance"
             className="mt-5 inline-flex min-h-11 items-center border-b border-primary/60 pb-1 text-xs uppercase tracking-[0.14em] text-primary hover:text-foreground"
@@ -423,7 +440,7 @@ export function ShopSection() {
         <div
           ref={productsRef}
           id="shop-products"
-          className="scroll-mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="scroll-mt-44 grid gap-5 sm:grid-cols-2 lg:scroll-mt-32 lg:grid-cols-3 xl:grid-cols-4"
         >
           {products.map((product) => {
             const isSelected = selectedProduct?.slug === product.slug
@@ -491,7 +508,7 @@ export function ShopSection() {
         {selectedProduct && selectedVariant && (
           <div
             ref={optionsRef}
-            className="mt-12 scroll-mt-24 border border-primary/50 bg-background p-5 md:mt-16 md:p-10"
+            className="mt-12 scroll-mt-44 border border-primary/50 bg-background p-5 md:mt-16 md:p-10 lg:scroll-mt-32"
           >
             <div className="mb-8 border-b border-border pb-6">
               <Caption className="text-primary">Step 1 of 2 · Choose your form</Caption>
@@ -605,7 +622,7 @@ export function ShopSection() {
           <div
             ref={bagRef}
             id="cart"
-            className="mt-10 scroll-mt-24 border border-border bg-background p-5 md:p-10"
+            className="mt-10 scroll-mt-44 border border-border bg-background p-5 md:p-10 lg:scroll-mt-32"
           >
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-5">
               <div>
@@ -702,7 +719,7 @@ export function ShopSection() {
               ref={checkoutRef}
               id="checkout"
               onSubmit={handlePlaceOrder}
-              className="mt-8 grid scroll-mt-28 gap-8 border-t border-border pt-8 lg:grid-cols-2"
+              className="mt-8 grid scroll-mt-44 gap-8 border-t border-border pt-8 lg:scroll-mt-32 lg:grid-cols-2"
             >
               <div className="space-y-4">
                 <p className="mb-5 text-xs uppercase tracking-[0.2em] text-foreground/60">
@@ -849,10 +866,31 @@ export function ShopSection() {
                       Apply
                     </button>
                   </div>
-                  {couponDiscount > 0 && (
+                  {couponApplication.status === 'applied' && (
                     <div className="flex justify-between text-sm text-primary">
-                      <span>{COUPON_CODE} discount</span>
+                      <span>{couponApplication.code} discount ({couponApplication.percent}%)</span>
                       <span>−{formatPrice(couponDiscount)}</span>
+                    </div>
+                  )}
+                  {appliedCoupon && couponApplication.status === 'ineligible' && (
+                    <div className="flex items-start justify-between gap-3 text-xs text-destructive" role="status">
+                      <span>{couponApplication.message} The discount is not included in this total.</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAppliedCoupon('')
+                          setCheckoutNotice('Coupon removed.')
+                        }}
+                        className="shrink-0 underline underline-offset-2"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                  {deliveryCountry === 'India' && paymentMethod === 'ONLINE' && (
+                    <div className="flex justify-between text-sm text-primary">
+                      <span>{PREPAID_TESTER_NAME}</span>
+                      <span>Included</span>
                     </div>
                   )}
                   {codFee > 0 && (
@@ -937,7 +975,7 @@ export function ShopSection() {
               </p>
               <p className="mt-4 text-sm text-foreground/55">
                 {placedOrder.paymentMethod === 'ONLINE'
-                  ? 'Payment method: Paid online via Razorpay. We’ll contact you with dispatch details.'
+                  ? `Payment method: Paid online via Razorpay. ${PREPAID_TESTER_NAME} included. We’ll contact you with dispatch details.`
                   : 'Payment method: Cash on Delivery. We’ll contact you to confirm dispatch details.'}
               </p>
               {placedOrder.emailWarning && (
