@@ -238,10 +238,12 @@ export function HeroSection() {
 
         {/* Main Headline */}
         <div ref={headlineRef} className="opacity-0">
-          <Display className="max-w-4xl text-balance">
-            Where Smoke<br />
-            Becomes Memory
+          <Display className="max-w-4xl text-balance text-4xl md:text-6xl lg:text-7xl">
+            Shop Authentic Kannauj Attars, Made Through Traditional Deg-Bhapka Distillation
           </Display>
+          <p className="mt-4 font-serif text-xl font-light italic leading-relaxed text-foreground/80 md:text-2xl">
+            Where Smoke Becomes Memory
+          </p>
         </div>
 
         {/* Poetic Subline */}
